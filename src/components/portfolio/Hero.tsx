@@ -342,8 +342,8 @@ export function Hero() {
 
       <div className="wrap hero__content">
         <h1 className="hero__title" id="hero-title">
-          <span className="mask"><span>Your website</span></span>
-          <span className="mask"><span>Deserves</span></span>
+          <span className="mask"><span>You</span></span>
+          <span className="mask"><span>Deserve</span></span>
           <span className="mask"><span className="accent">Better.</span></span>
         </h1>
         <p className="hero__sub" data-hero>
