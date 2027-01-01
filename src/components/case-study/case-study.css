@@ -1,0 +1,127 @@
+/* Case study pages. Scoped under .cs so it never touches the rest of the site. */
+.cs{--bg:#f4f3f0;--bg2:#ebe8e2;--ink:#1b1a18;--mute:#7b766d;--line:#d9d5cc;--dark:#14130f;--on-dark:#f4f3f0;--accent:#d8c2a3;
+  --display:'Cormorant Garamond',Georgia,serif;--body:'Inter',system-ui,sans-serif;--dw:300;--dt:-.01em;
+  background:var(--bg);color:var(--ink);font:300 17px/1.7 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.cs[data-cs-theme="crox"]{--bg:#f6f5f3;--bg2:#ebeae7;--ink:#111;--mute:#6f6c67;--line:#dcdad6;--dark:#111;--on-dark:#fff;--accent:#ec2f17;
+  --display:'DM Sans',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif;--dw:500;--dt:-.035em}
+.cs *,.cs *:before,.cs *:after{box-sizing:border-box}
+.cs img{display:block;max-width:100%}
+.cs a{color:inherit}
+.cs a:focus-visible,.cs button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.cs-wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.cs p{margin:0 0 1em;max-width:58ch;color:var(--mute)}
+.cs-lead{font-size:19px;color:var(--ink)!important}
+.cs h2,.cs .cs-split{font:var(--dw) clamp(36px,5.4vw,70px)/1.05 var(--display);letter-spacing:var(--dt);margin:0 0 24px;max-width:15ch;color:inherit}
+.cs h3{font:400 20px/1.3 var(--body);margin:0 0 6px}
+.cs-section{padding:clamp(72px,11vw,150px) 0}
+.cs-dark{background:var(--dark);color:var(--on-dark)}
+.cs-dark p{color:#b4aea2}.cs-dark .cs-lead{color:#e8e4db!important}
+
+/* split text masks */
+.cs-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em 0 .14em;margin-bottom:-.14em}
+.cs-wi{display:inline-block;will-change:transform}
+
+/* chrome */
+.cs-progress{position:fixed;inset:0 0 auto 0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:60}
+.cs-back{position:fixed;top:calc(22px + env(safe-area-inset-top,0px));left:26px;z-index:55;color:#fff!important;mix-blend-mode:difference;text-decoration:none;font-size:14px;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.2,.8,.2,1)}
+.cs-back:hover{background-size:100% 1px}
+.cs-btn{display:inline-block;position:relative;overflow:hidden;margin-top:34px;padding:15px 28px;border:1px solid currentColor;text-decoration:none;font-size:15px;color:inherit;isolation:isolate;transition:color .45s}
+.cs-btn:before{content:"";position:absolute;inset:0;background:currentColor;transform:translateY(101%);transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.cs-btn:hover:before{transform:none}
+.cs-btn span{mix-blend-mode:normal}
+.cs-hero .cs-btn:hover{color:var(--hero-btn,#111)}
+
+/* hero */
+.cs-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;color:#fff;background:#2b2a24}
+.cs[data-cs-theme="crox"] .cs-hero{background:var(--accent);--hero-btn:#ec2f17}
+.cs-hero-bg{position:absolute;inset:-4% 0;background:center 30%/cover;will-change:transform}
+.cs-hero:has(.cs-hero-bg):after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,10,.35),rgba(14,13,10,.1) 40%,rgba(14,13,10,.85))}
+.cs-hero-copy{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,7vw,90px)}
+.cs-title{margin:0 0 28px;font-weight:var(--dw)}
+.cs .cs-title-main,.cs .cs-title-suffix{display:block}
+.cs .cs-title-main{font:var(--dw) clamp(84px,17vw,230px)/.86 var(--display);letter-spacing:-.045em;margin:0;max-width:none;color:#fff}
+.cs[data-cs-theme="crox"] .cs-title-main{font-weight:700;letter-spacing:-.065em}
+.cs .cs-title-suffix{font:italic 300 clamp(30px,5vw,68px)/1 var(--display);margin:.1em 0 0;max-width:none;color:#fff}
+.cs-hero-intro{font-size:19px;max-width:46ch;color:#fff!important}
+.cs-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px 36px;margin:40px 0 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.4);max-width:760px}
+.cs-meta dt{font-size:13px;opacity:.75;margin-bottom:2px}.cs-meta dd{margin:0;font-size:16px}
+.cs-hero-phones{position:absolute;right:max(24px,calc(50% - 540px));bottom:-9%;display:flex;gap:18px;z-index:1}
+.cs-hero-phone{width:min(250px,26vw);border-radius:30px;border:6px solid #111;background:#fff;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);will-change:transform}
+.cs-hero-phone+.cs-hero-phone{margin-top:-90px}
+@media(max-width:860px){.cs-hero-phones{display:none}}
+
+/* intro */
+.cs-split2{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,90px);align-items:center}
+.cs .cs-quote{font:italic var(--dw) clamp(34px,5vw,66px)/1.05 var(--display);letter-spacing:var(--dt);max-width:12ch;margin:0;color:var(--ink)}
+.cs[data-cs-theme="crox"] .cs-quote{font-style:normal}
+@media(max-width:860px){.cs-split2{grid-template-columns:1fr}}
+
+/* steps */
+.cs-steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.cs-steps li{--rule:1;counter-increment:s;position:relative;padding-top:18px;display:flex;flex-direction:column}
+.cs-steps li:before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:currentColor;opacity:.35;transform:scaleX(var(--rule));transform-origin:0 0}
+.cs-steps li:after{content:counter(s);order:-1;font:var(--dw) 36px/1 var(--display);color:var(--accent);margin-bottom:14px}
+.cs-steps b{font-weight:400;font-size:20px}.cs-steps span{font-size:15px;opacity:.7}
+@media(max-width:860px){.cs-steps{grid-template-columns:1fr 1fr}}
+
+/* screenshots */
+.cs-stack{display:grid;gap:22px;margin-top:56px}
+.cs-frame{border:1px solid var(--line);background:var(--bg2);transition:transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .8s}
+.cs-dark .cs-frame{border-color:#2f2c26;background:#1c1a16}
+.cs-frame:hover{transform:translateY(-6px);box-shadow:0 40px 80px -40px rgba(0,0,0,.45)}
+.cs-img{margin:0}.cs-img-in{overflow:hidden}.cs-img img{width:100%;will-change:transform}
+.cs-cap{font-size:14px;margin-top:12px}
+
+/* phones */
+.cs-phone{margin:0;flex:none}
+.cs-phone img{border-radius:30px;border:1px solid #3a372f;background:#fff;transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s}
+.cs-phone:hover img{transform:translateY(-12px) rotate(-1.5deg);box-shadow:0 50px 70px -40px rgba(0,0,0,.6)}
+.cs-phone figcaption{font-size:14px;margin-top:14px;opacity:.65}
+.cs-rail{position:relative;min-height:100svh;padding:clamp(72px,9vh,120px) 0 64px;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,5vh,56px);overflow:hidden;background:var(--bg2)}
+.cs-rail.cs-dark{background:var(--dark)}
+.cs-rail-head h2{margin-bottom:16px}.cs-rail-head .cs-lead{max-width:60ch}
+.cs-track{display:flex;gap:clamp(18px,2.4vw,34px);padding:0 max(28px,calc(50% - 560px));width:max-content;will-change:transform}
+.cs-track .cs-phone img{height:min(58vh,640px);width:auto}
+.cs-rail-bar{position:absolute;left:max(28px,calc(50% - 560px));right:max(28px,calc(50% - 560px));bottom:34px;height:1px;background:currentColor;opacity:.25}
+.cs-rail-bar i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 0;}
+@media(max-width:860px){
+  .cs-rail{min-height:0}.cs-track{overflow-x:auto;width:auto;scroll-snap-type:x proximity;padding-bottom:12px}
+  .cs-track .cs-phone{scroll-snap-align:center}.cs-track .cs-phone img{height:auto;width:62vw;max-width:260px}.cs-rail-bar{display:none}}
+
+/* compare / pair */
+.cs-compare{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);margin-top:64px;padding-bottom:70px}
+.cs-phone--lg img{width:100%}.cs-compare h3{margin-top:24px;font-size:24px}.cs-compare p{font-size:16px}
+.cs-pair{display:grid;grid-template-columns:2.2fr 1fr;gap:28px;align-items:end;margin-top:56px}
+@media(max-width:860px){.cs-pair{grid-template-columns:1fr}.cs-pair .cs-phone{max-width:260px}}
+
+/* language */
+.cs-sw{display:flex;height:clamp(180px,26vw,300px);margin-top:48px;border:1px solid #35322c;overflow:hidden}
+.cs-sw div{flex:1;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;transition:flex .7s cubic-bezier(.2,.8,.2,1)}
+.cs-sw div:hover{flex:2.4}.cs-sw small{opacity:.75;font-size:12px}
+.cs-type{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:64px}
+.cs-big{font:var(--dw) clamp(54px,9vw,120px)/1 var(--display);letter-spacing:var(--dt)}.cs-big--sans{font-family:var(--body);letter-spacing:-.03em}
+@media(max-width:860px){.cs-type{grid-template-columns:1fr}.cs-sw{flex-wrap:wrap;height:auto}.cs-sw div{flex:1 1 40%;min-height:120px}}
+
+/* triple / gallery / tags */
+.cs-triple{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:64px}
+.cs-triple>div{border-top:1px solid var(--line);padding-top:18px;transition:border-color .4s}
+.cs-triple>div:hover{border-color:var(--ink)}
+.cs-gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px;padding-bottom:60px}
+.cs-gal .cs-img-in{aspect-ratio:9/16}.cs-gal img{height:100%;object-fit:cover}
+@media(max-width:860px){.cs-triple{grid-template-columns:1fr}.cs-gal{grid-template-columns:1fr 1fr}}
+.cs-tags{list-style:none;padding:0;margin:40px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.cs-tags li{border:1px solid var(--line);padding:9px 18px;font-size:15px;transition:background .35s,color .35s,border-color .35s}
+.cs-tags li:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* next project */
+.cs-next{padding:clamp(80px,12vw,160px) 0}
+.cs-next-link{display:flex;align-items:center;justify-content:space-between;gap:24px;text-decoration:none;font:var(--dw) clamp(52px,12vw,170px)/.95 var(--display);letter-spacing:-.04em;color:#fff;padding-bottom:.08em;border-bottom:1px solid #35322c;position:relative}
+.cs-next-link:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 0;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.cs-next-link:hover:after{transform:none}
+.cs-next-link svg{width:clamp(40px,8vw,110px);flex:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.cs-next-link:hover svg{transform:translateX(18px)}
+
+@media(prefers-reduced-motion:reduce){.cs *{transition-duration:.01ms!important}}
+
+/* portfolio integration: keep the back link clear of the site nav */
+.cs-back{top:calc(104px + env(safe-area-inset-top,0px))}
